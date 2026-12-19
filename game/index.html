@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terbang Sakti — Cincin Angin · Island Flight Game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a2233; }
+  body { display: grid; place-items: center; }
+  #game {
+    width: min(100vw, 160vh); height: min(100vh, 62.5vw);
+    display: block; touch-action: none; cursor: crosshair;
+    box-shadow: 0 0 60px rgba(0,0,0,0.55);
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800" aria-label="Terbang Sakti, an island flight game: take off, thread eight golden rings in shifting wind, drop a package by the lighthouse at sunset, and land home before the fuel runs dry. W and S for throttle, arrow keys to bank and pitch, drag mouse or touch to steer, Space to drop the package."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/game-main.js"></script>
+</body>
+</html>
